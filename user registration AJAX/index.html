@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Register</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+        }
+
+        .box {
+            width: 300px;
+            margin: 80px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #5a67d8;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #434190;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>Register</h2>
+
+        <form id="regForm">
+            <input type="text" id="name" placeholder="Enter Name" required>
+            <input type="email" id="email" placeholder="Enter Email" required>
+            <input type="password" id="pass" placeholder="Enter Password" required>
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <script>
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        document.getElementById("regForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            let nameInput = document.getElementById("name").value;
+            let emailInput = document.getElementById("email").value;
+            let passInput = document.getElementById("pass").value;
+
+            let userData = {
+                name: nameInput,
+                email: emailInput,
+                password: passInput
+            };
+
+            let xhr = new XMLHttpRequest();
+            xhr.open("POST", "https://jsonplaceholder.typicode.com/posts", true);
+            xhr.setRequestHeader("Content-Type", "application/json");
+
+            xhr.onload = function () {
+                if (xhr.status == 201) {
+                    users.push(userData);
+                    localStorage.setItem("users", JSON.stringify(users));
+
+                    alert("Registered Successfully!");
+                    window.location.href = "display.html";
+                }
+            };
+
+            xhr.send(JSON.stringify(userData));
+        });
+    </script>
+
+</body>
+
+</html>
